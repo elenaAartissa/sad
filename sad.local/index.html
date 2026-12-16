@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МАДОУ "ЦРР - Детский сад № 91 "Строитель" г. Улан-Удэ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-pink: #EC4899;
+            --primary-pink-hover: #DB2777;
+            --accent-blue: #0EA5E9;
+            --bg-body: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --bg-header: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --border-color: #F1F5F9;
+            --border-radius: 20px;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            
+            --hero-bg: linear-gradient(135deg, #FDF2F8 0%, #F0F9FF 100%);
+            --feedback-bg: linear-gradient(90deg, #EC4899 0%, #F472B6 100%);
+            --contact-bg: rgba(255, 255, 255, 0.7);
+        }
+
+        body.dark-theme {
+            --primary-pink: #F472B6;
+            --primary-pink-hover: #EC4899;
+            --accent-blue: #38BDF8;
+            --bg-body: #0F172A;
+            --bg-card: #1E293B;
+            --bg-header: #1E293B;
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --border-color: #334155;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            
+            --hero-bg: linear-gradient(135deg, #1E1B4B 0%, #0F172A 100%);
+            --feedback-bg: linear-gradient(90deg, #BE185D 0%, #9D174D 100%);
+            --contact-bg: rgba(30, 41, 59, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- ШАПКА --- */
+        header {
+            background-color: var(--bg-header);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .logo-img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-title { font-weight: 800; font-size: 13px; color: var(--primary-pink); line-height: 1.2; }
+        .logo-subtitle { font-size: 10px; color: var(--text-muted); font-weight: 600; }
+
+        .header-controls { display: flex; align-items: center; gap: 12px; }
+
+        .theme-toggle {
+            background: var(--bg-body);
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .auth-buttons { display: flex; align-items: center; gap: 8px; }
+        .btn-auth {
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            border: none;
+        }
+        .btn-login { background: transparent; color: var(--primary-pink); border: 2px solid var(--primary-pink); }
+        .btn-register { background: var(--primary-pink); color: #fff; }
+
+        .nav-menu {
+            background-color: var(--bg-header);
+            padding: 0 30px 8px;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 12px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .nav-menu a { color: var(--text-main); font-weight: 600; padding-bottom: 4px;}
+        .nav-menu a:hover { color: var(--primary-pink); border-bottom: 2px solid var(--primary-pink); }
+
+        /* --- БАННЕР --- */
+        .hero-section {
+            background: var(--hero-bg);
+            padding: 60px 40px;
+            display: flex;
+            justify-content: center;
+        }
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 50px;
+        }
+        .hero-content { max-width: 700px; }
+        .hero-title { font-size: 32px; font-weight: 800; line-height: 1.2; margin-bottom: 15px; }
+        .hero-subtitle { font-size: 16px; color: var(--text-muted); margin-bottom: 30px; font-weight: 600; }
+
+        .contact-info { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px; background: var(--contact-bg); padding: 20px; border-radius: 15px; }
+        .info-block h4 { font-size: 12px; color: var(--text-muted); font-weight: 700; margin-bottom: 5px; text-transform: uppercase; }
+        .info-block p { font-size: 15px; color: var(--primary-pink); font-weight: 700; }
+        
+        .schedule-block h4 { font-size: 12px; color: var(--text-muted); margin-bottom: 5px; font-weight: 700; text-transform: uppercase;}
+        .schedule-list { color: var(--text-muted); font-size: 13px; margin-bottom: 15px; font-weight: 600;}
+
+        .hero-buttons { display: flex; gap: 15px; flex-wrap: wrap;}
+        .btn { padding: 14px 28px; border-radius: 50px; font-weight: 700; font-size: 15px; cursor: pointer; border: none; font-family: 'Nunito', sans-serif; transition: 0.3s; }
+        .btn-primary { background-color: var(--primary-pink); color: #fff; }
+        .btn-outline { background-color: var(--bg-card); color: var(--accent-blue); border: 2px solid var(--accent-blue); }
+
+        .hero-image { width: 350px; height: 350px; background: var(--bg-card); border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; display: flex; align-items: center; justify-content: center; }
+        .hero-image img { width: 70%; }
+
+        /* --- ОБЩИЕ СЕКЦИИ --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 50px 20px; }
+        .section-title { font-size: 28px; font-weight: 800; margin-bottom: 30px; }
+
+        .grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .group-card { background: var(--bg-card); padding: 25px; border-radius: var(--border-radius); display: flex; align-items: center; gap: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); }
+        .group-icon { width: 50px; height: 50px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        .group-info h4 { font-size: 18px; font-weight: 800; }
+        .group-info p { font-size: 14px; color: var(--text-muted); font-weight: 600;}
+        .group-arrow { margin-left: auto; color: var(--primary-pink); font-size: 24px; font-weight: 800;}
+
+        .grid-3-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .card { background: var(--bg-card); border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); }
+        .card-img { width: 100%; height: 220px; object-fit: cover; }
+        .card-body { padding: 25px; }
+        .card-text { font-size: 15px; line-height: 1.6; font-weight: 600; }
+
+        /* --- КАРУСЕЛЬ (Сделана на чистом CSS/JS) --- */
+        .carousel-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            display: flex;
+            gap: 20px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        /* Карточки внутри карусели */
+        .staff-card {
+            flex: 1; /* Растягиваем на 1/3 ширины */
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .staff-img-wrapper { width: 100%; height: 320px; background-color: var(--bg-body); display: flex; align-items: center; justify-content: center; border-bottom: 3px solid var(--primary-pink); overflow: hidden; }
+        .staff-img { width: 100%; height: 100%; object-fit: contain; }
+        .staff-body { padding: 20px; }
+        .staff-role { font-size: 13px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+        .staff-name { font-size: 18px; font-weight: 800; }
+
+        /* Кнопки навигации карусели */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--primary-pink);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: 0.2s;
+        }
+        .carousel-btn:hover { background-color: var(--primary-pink-hover); transform: translateY(-50%) scale(1.1); }
+        .carousel-btn.prev { left: -10px; }
+        .carousel-btn.next { right: -10px; }
+
+        /* --- УСЛУГИ --- */
+        .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .service-item { background: var(--bg-card); padding: 20px 25px; border-radius: var(--border-radius); display: flex; align-items: center; gap: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); }
+        .service-icon { font-size: 28px; }
+        .service-text { font-size: 16px; font-weight: 700; flex-grow: 1; }
+        .service-arrow { width: 35px; height: 35px; background: rgba(14, 165, 233, 0.1); color: var(--accent-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800;}
+
+        /* Баннер опроса */
+        .feedback-banner { background: var(--feedback-bg); border-radius: var(--border-radius); display: flex; justify-content: space-between; align-items: center; padding: 0 40px; color: #fff; margin-top: 40px; position: relative; overflow: hidden; }
+        .feedback-content { padding: 40px 0; max-width: 55%; position: relative; z-index: 1; }
+        .feedback-title { font-size: 26px; font-weight: 800; margin-bottom: 25px; line-height: 1.4; }
+        .btn-white { background: #fff; color: #BE185D; }
+
+        /* --- МОДАЛЬНЫЕ ОКНА --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7); display: none; justify-content: center; align-items: center;
+            z-index: 999999;
+        }
+        .modal-overlay.active { display: flex; }
+
+        .modal {
+            background: var(--bg-card); padding: 40px; border-radius: 24px;
+            width: 100%; max-width: 450px; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .modal-close {
+            position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer;
+            color: var(--text-muted); background: none; border: none; font-weight: bold;
+        }
+        .modal-close:hover { color: var(--primary-pink); }
+
+        .modal h2 { font-size: 24px; font-weight: 800; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 12px 15px; border-radius: 10px;
+            border: 2px solid var(--border-color); font-family: 'Nunito', sans-serif;
+            font-size: 15px; background: var(--bg-body); color: var(--text-main);
+        }
+        .modal .btn { width: 100%; margin-top: 10px; }
+
+        @media (max-width: 900px) {
+            .hero-container { flex-direction: column; text-align: center; }
+            .contact-info { grid-template-columns: 1fr; text-align: center; }
+            .hero-buttons { justify-content: center; }
+            .grid-3-col, .grid-2-col, .services-grid { grid-template-columns: 1fr; }
+            .nav-menu { display: none; }
+            .top-bar { flex-direction: column; gap: 10px; }
+            .feedback-banner { flex-direction: column; padding: 30px; text-align: center; }
+            .feedback-content { max-width: 100%; }
+            .hero-image { width: 250px; height: 250px; }
+            .carousel-slide { flex-direction: column; }
+            .carousel-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-bar">
+            <a href="#" class="logo-area">
+                <svg class="logo-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="48" fill="#FDF2F8"/>
+                    <path d="M50 15 L85 45 L15 45 Z" fill="#0EA5E9"/>
+                    <rect x="25" y="45" width="50" height="35" rx="5" fill="#EC4899"/>
+                    <rect x="38" y="55" width="24" height="24" rx="3" fill="#FFFFFF"/>
+                    <line x1="50" y1="55" x2="50" y2="79" stroke="#EC4899" stroke-width="2"/>
+                    <line x1="38" y1="67" x2="62" y2="67" stroke="#EC4899" stroke-width="2"/>
+                    <rect x="65" y="25" width="10" height="20" fill="#0EA5E9" rx="2"/>
+                    <circle cx="50" cy="30" r="4" fill="#FFFFFF"/>
+                </svg>
+                <div class="logo-text">
+                    <div class="logo-title">МАДОУ "ЦРР- Детский сад № 91 "Строитель"</div>
+                    <div class="logo-subtitle">г. Улан - Удэ</div>
+                </div>
+            </a>
+            
+            <div class="header-controls">
+                <button class="theme-toggle" id="themeToggle" title="Переключить тему">🌙</button>
+                <div class="auth-buttons">
+                    <button type="button" class="btn-auth btn-login" onclick="openModal('loginModal')">Вход</button>
+                    <button type="button" class="btn-auth btn-register" onclick="openModal('registerModal')">Регистрация</button>
+                </div>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <a href="#" class="blue-link">Наверх</a>
+            <a href="#about" class="blue-link">Наш детский сад</a>
+            <a href="#contacts" class="blue-link">Контакты</a>
+            <a href="#groups" class="blue-link">Группы</a>
+            <a href="#news" class="blue-link">Новости</a>
+            <a href="#activities" class="blue-link">Занятия</a>
+            <a href="#staff" class="blue-link">Коллектив</a>
+            <a href="#services" class="blue-link">Услуги</a>
+        </nav>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Муниципальное автономное дошкольное образовательное учреждение "Центр развития ребенка - Детский сад № 91 "Строитель" г. Улан-Удэ</h1>
+                <p class="hero-subtitle">МАДОУ "ЦРР- Детский сад № 91 "Строитель"</p>
+
+                <div class="contact-info" id="contacts">
+                    <div class="info-block">
+                        <h4>🏠 Адрес</h4>
+                        <p>670033, Республика Бурятия, г. Улан-Удэ, ул. Краснофлотская, 8 "а" (корпус №1); ул. Гармаева 31 "а" (корпус №2)</p>
+                    </div>
+                    <div class="info-block">
+                        <h4>📞 Телефон</h4>
+                        <p>8 (3012) 42-50-83</p>
+                        <h4 style="margin-top:10px;">✉️ Почта</h4>
+                        <p>ds_91@govrb.ru</p>
+                    </div>
+                </div>
+
+                <div class="schedule-block">
+                    <h4>🕒 Режим работы</h4>
+                    <div class="schedule-list">
+                        <p>Корпус №1: пн – пт: 07:30–18:00</p>
+                        <p>Корпус №2: пн - пт: 07:00 - 19:00</p>
+                        <p>Корпус №3: пн - пт: 07:00 - 19:00</p>
+                        <p>сб — вс: выходной</p>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <button type="button" class="btn btn-primary" onclick="openModal('enrollModal')">Записать ребенка в сад</button>
+                    <button type="button" class="btn btn-outline" onclick="openModal('contactModal')">Обратиться к заведующему</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width: 90%; height: 90%;">
+                    <circle cx="200" cy="200" r="160" fill="#F0F9FF"/>
+                    <circle cx="300" cy="100" r="40" fill="#FDE047"/>
+                    <circle cx="300" cy="100" r="30" fill="#FEF08A"/>
+                    <path d="M80 120 Q100 100 120 120 Q140 110 150 130 Q160 150 130 150 L80 150 Q60 150 60 135 Q60 120 80 120 Z" fill="#E0F2FE"/>
+                    <ellipse cx="200" cy="340" rx="180" ry="40" fill="#FCE7F3"/>
+                    <ellipse cx="200" cy="340" rx="140" ry="30" fill="#FBCFE8"/>
+                    <rect x="130" y="180" width="140" height="140" rx="10" fill="#FFFFFF" stroke="#EC4899" stroke-width="4"/>
+                    <path d="M110 190 L200 120 L290 190 Z" fill="#0EA5E9" stroke="#0284C7" stroke-width="4" stroke-linejoin="round"/>
+                    <rect x="150" y="210" width="30" height="30" rx="5" fill="#F0F9FF" stroke="#EC4899" stroke-width="3"/>
+                    <rect x="220" y="210" width="30" height="30" rx="5" fill="#F0F9FF" stroke="#EC4899" stroke-width="3"/>
+                    <rect x="185" y="250" width="30" height="70" rx="5" fill="#EC4899"/>
+                    <circle cx="207" cy="285" r="3" fill="#FFFFFF"/>
+                    <rect x="250" y="140" width="20" height="40" fill="#0EA5E9" stroke="#0284C7" stroke-width="3"/>
+                    <path d="M80 300 Q90 260 110 260 Q130 260 140 300 Z" fill="#FBBF24" stroke="#D97706" stroke-width="3"/>
+                    <rect x="75" y="295" width="70" height="10" rx="5" fill="#FBBF24" stroke="#D97706" stroke-width="3"/>
+                    <rect x="280" y="290" width="40" height="40" rx="5" fill="#FCA5A5" stroke="#EF4444" stroke-width="3"/>
+                    <rect x="320" y="290" width="40" height="40" rx="5" fill="#93C5FD" stroke="#3B82F6" stroke-width="3"/>
+                    <rect x="300" y="250" width="40" height="40" rx="5" fill="#86EFAC" stroke="#22C55E" stroke-width="3"/>
+                    <rect x="70" y="280" width="10" height="40" fill="#78350F"/>
+                    <circle cx="75" cy="260" r="30" fill="#22C55E"/>
+                    <circle cx="60" cy="270" r="20" fill="#16A34A"/>
+                    <circle cx="90" cy="270" r="20" fill="#16A34A"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <div id="about" class="feedback-banner">
+            <div class="feedback-content">
+                <h2 class="feedback-title">Не можете записать ребёнка в сад? Хотите рассказать о воспитателях? Знаете, как улучшить питание и занятия?</h2>
+                <button type="button" class="btn btn-white" onclick="openModal('messageModal')">Написать сообщение</button>
+            </div>
+            <img src="img/image.jpeg" alt="Фото детей" style="border-radius: 20px; position: relative; z-index: 1; box-shadow: 0 10px 20px rgba(0,0,0,0.2); width: 300px; height: 250px; object-fit: cover;">
+        </div>
+
+        <div class="section-title" style="margin-top: 50px;" id="groups">Группы детского сада</div>
+        <div class="grid-2-col">
+            <div class="group-card">
+                <div class="group-icon" style="background:#FEF3C7; color:#D97706;">🍼</div>
+                <div class="group-info"><h4>Ясли</h4><p>1,5—3 года</p></div>
+                <div class="group-arrow">›</div>
+            </div>
+            <div class="group-card">
+                <div class="group-icon" style="background:#E0E7FF; color:#4338CA;">🧸</div>
+                <div class="group-info"><h4>Младшие группы</h4><p>3—4 года</p></div>
+                <div class="group-arrow">›</div>
+            </div>
+            <div class="group-card">
+                <div class="group-icon" style="background:#FCE7F3; color:#BE185D;">🎨</div>
+                <div class="group-info"><h4>Средние группы</h4><p>4—5 лет</p></div>
+                <div class="group-arrow">›</div>
+            </div>
+            <div class="group-card">
+                <div class="group-icon" style="background:#DCFCE7; color:#15803D;">🎓</div>
+                <div class="group-info"><h4>Старшие группы</h4><p>5—6 лет</p></div>
+                <div class="group-arrow">›</div>
+            </div>
+        </div>
+
+        <div class="section-title" style="margin-top: 50px;" id="news">Новости и события</div>
+        <div class="grid-3-col">
+            <div class="card">
+                <img src="img/image (1).jpeg" class="card-img" alt="Новость">
+                <div class="card-body"><p class="card-text">Размести портрет своего героя на автомобиле</p></div>
+            </div>
+            <div class="card">
+                <img src="img/image 2.jpeg" class="card-img" alt="Новость">
+                <div class="card-body"><p class="card-text">В нашем детском саду существует уникальная группа с погружением в бурятскую языковую среду.</p></div>
+            </div>
+            <div class="card">
+                <img src="img/444.jpeg" class="card-img" alt="Новость">
+                <div class="card-body"><p class="card-text">В нашем детском саду есть собственный бассейн! Это замечательная возможность для наших детей...</p></div>
+            </div>
+        </div>
+
+        <!-- БЛОК: Наш коллектив (КАРУСЕЛЬКА) -->
+        <div class="section-title" style="margin-top: 50px;" id="staff">Наш коллектив</div>
+        
+        <div class="carousel-container">
+            <button class="carousel-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+            <button class="carousel-btn next" onclick="moveSlide(1)">&#10095;</button>
+
+            <div class="carousel-track" id="carouselTrack">
+                <!-- Слайд 1 (3 человека) -->
+                <div class="carousel-slide">
+                    <div class="staff-card">
+                        <div class="staff-img-wrapper"><img src="img/ttt.jpg" class="staff-img" alt="Киселева"></div>
+                        <div class="staff-body"><div class="staff-role">Заведующий</div><div class="staff-name">Киселева Оксана Владимировна</div></div>
+                    </div>
+                    <div class="staff-card">
+                        <div class="staff-img-wrapper"><img src="img/aaa.jpg" class="staff-img" alt="Абгадеева"></div>
+                        <div class="staff-body"><div class="staff-role">Воспитатель</div><div class="staff-name">Абгадеева Оюна Очировна</div></div>
+                    </div>
+                    <div class="staff-card">
+                        <div class="staff-img-wrapper"><img src="img/fff.jpg" class="staff-img" alt="Алексеева"></div>
+                        <div class="staff-body"><div class="staff-role">Воспитатель</div><div class="staff-name">Алексеева Любовь Васильевна</div></div>
+                    </div>
+                </div>
+
+                <!-- Слайд 2 (следующие 3 человека) -->
+                <div class="carousel-slide">
+                    <div class="staff-card">
+                        <div class="staff-img-wrapper"><img src="img/ooo.jpg" class="staff-img" alt="Артемьева"></div>
+                        <div class="staff-body"><div class="staff-role">Воспитатель</div><div class="staff-name">Артемьева Людмила Ивановна</div></div>
+                    </div>
+                    <div class="staff-card">
+                        <div class="staff-img-wrapper"><img src="img/ppp.jpg" class="staff-img" alt="Булдакова"></div>
+                        <div class="staff-body"><div class="staff-role">Воспитатель</div><div class="staff-name">Булдакова Ульяна Николаевна</div></div>
+                    </div>
+                    <div class="staff-card">
+                        <div class="staff-img-wrapper"><img src="img/jjj.jpg" class="staff-img" alt="Варнакова"></div>
+                        <div class="staff-body"><div class="staff-role">Воспитатель</div><div class="staff-name">Варнакова Ирина Викторовна</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title" style="margin-top: 50px;" id="activities">Дополнительные занятия</div>
+        <div class="grid-3-col">
+            <div class="card" style="padding: 25px; border-top: 5px solid var(--accent-blue);">
+                <div style="font-size: 20px; font-weight: 800; margin-bottom: 10px;">Бассейн</div>
+                <p class="card-text">В нашем детском саду мы организуем занятия по плаванию, которые являются важной частью развития детей.</p>
+            </div>
+            <div class="card" style="padding: 25px; border-top: 5px solid var(--accent-blue);">
+                <div style="font-size: 20px; font-weight: 800; margin-bottom: 10px;">Английский язык</div>
+                <p class="card-text">Программа является модифицированной дополнительной образовательной программой социально-коммуникативной направленности.</p>
+            </div>
+            <div class="card" style="padding: 25px; border-top: 5px solid var(--accent-blue);">
+                <div style="font-size: 20px; font-weight: 800; margin-bottom: 10px;">Конструирование</div>
+                <p class="card-text">Цель программы: всестороннее интеллектуальное, художественно-эстетическое развитие, логико-математическое развитие.</p>
+            </div>
+        </div>
+
+        <div class="section-title" style="margin-top: 50px;" id="services">Полезные услуги</div>
+        <div class="services-grid">
+            <a href="https://www.gosuslugi.ru/" target="_blank" class="service-item">
+                <div class="service-icon">🩺</div>
+                <div class="service-text">Записать к врачу</div>
+                <div class="service-arrow">›</div>
+            </a>
+            <a href="https://www.gosuslugi.ru/" target="_blank" class="service-item">
+                <div class="service-icon">⚽</div>
+                <div class="service-text">Записать в секции</div>
+                <div class="service-arrow">›</div>
+            </a>
+            <a href="https://www.gosuslugi.ru/" target="_blank" class="service-item">
+                <div class="service-icon">🌲</div>
+                <div class="service-text">Путёвка в лагерь</div>
+                <div class="service-arrow">›</div>
+            </a>
+            <a href="https://www.gosuslugi.ru/" target="_blank" class="service-item">
+                <div class="service-icon">👶</div>
+                <div class="service-text">Пособие на ребёнка</div>
+                <div class="service-arrow">›</div>
+            </a>
+        </div>
+    </main>
+
+    <footer style="background: var(--bg-header); padding: 40px 0; text-align: center; margin-top: 50px; border-top: 2px solid var(--border-color);">
+        <p style="font-size: 15px; color: var(--text-muted); font-weight: 600;">© 2026 МАДОУ "ЦРР- Детский сад № 91 "Строитель" г. Улан-Удэ</p>
+    </footer>
+
+    <!-- МОДАЛЬНЫЕ ОКНА -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+            <h2>Вход</h2>
+            <form onsubmit="event.preventDefault(); alert('Вы вошли!'); closeModal('loginModal');">
+                <div class="form-group"><label>Email</label><input type="email" required></div>
+                <div class="form-group"><label>Пароль</label><input type="password" required></div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+            <h2>Регистрация</h2>
+            <form onsubmit="event.preventDefault(); alert('Зарегистрированы!'); closeModal('registerModal');">
+                <div class="form-group"><label>ФИО</label><input type="text" required></div>
+                <div class="form-group"><label>Email</label><input type="email" required></div>
+                <div class="form-group"><label>Пароль</label><input type="password" required></div>
+                <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="enrollModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('enrollModal')">✕</button>
+            <h2>Запись в сад</h2>
+            <form onsubmit="event.preventDefault(); alert('Заявка отправлена!'); closeModal('enrollModal');">
+                <div class="form-group"><label>ФИО ребёнка</label><input type="text" required></div>
+                <div class="form-group"><label>Телефон</label><input type="tel" required></div>
+                <button type="submit" class="btn btn-primary">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('contactModal')">✕</button>
+            <h2>Письмо заведующему</h2>
+            <form onsubmit="event.preventDefault(); alert('Отправлено!'); closeModal('contactModal');">
+                <div class="form-group"><label>Имя</label><input type="text" required></div>
+                <div class="form-group"><label>Сообщение</label><textarea rows="4" required></textarea></div>
+                <button type="submit" class="btn btn-primary">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="messageModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('messageModal')">✕</button>
+            <h2>Обратная связь</h2>
+            <form onsubmit="event.preventDefault(); alert('Спасибо!'); closeModal('messageModal');">
+                <div class="form-group"><label>Ваш отзыв</label><textarea rows="5" required></textarea></div>
+                <button type="submit" class="btn btn-primary">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript: Модальные окна + Карусель + Темы -->
+    <script>
+        // 1. Модальные окна
+        function openModal(modalId) {
+            var modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(modalId) {
+            var modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) closeModal(overlay.id);
+            });
+        });
+
+        // 2. Карусель
+        var currentSlide = 0;
+        var slides = document.querySelectorAll('.carousel-slide');
+        var totalSlides = slides.length;
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            
+            var track = document.getElementById('carouselTrack');
+            track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+        }
+
+        // Автоматическая прокрутка карусели каждые 5 секунд
+        setInterval(function() {
+            moveSlide(1);
+        }, 5000);
+
+        // 3. Темная тема
+        var themeToggleBtn = document.getElementById('themeToggle');
+        var body = document.body;
+
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark-theme');
+            if (themeToggleBtn) themeToggleBtn.textContent = '☀️';
+        }
+
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', function() {
+                body.classList.toggle('dark-theme');
+                if (body.classList.contains('dark-theme')) {
+                    themeToggleBtn.textContent = '☀️';
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    themeToggleBtn.textContent = '🌙';
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
